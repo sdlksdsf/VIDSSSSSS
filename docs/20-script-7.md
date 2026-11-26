@@ -1,19 +1,21 @@
-# Short #7 — Script (v2, human-dialogue rewrite): "He Said I Stole His Dog… 💀"
+# Short #7 — Script (v3, human-dialogue rewrite + rewarding ending): "He Said I Stole His Dog… 💀"
 
-**Status: DRAFT v2 for approval. Improved per user direction — researched how real humans talk,
-dialogue density, and modern slang/humor (rules in "Human-dialogue rules applied" below).**
+**Status: APPROVED (with ending tweak). Ready for production.**
+Improved per user direction — researched how real humans talk, dialogue density, and modern
+slang/humor (rules in "Human-dialogue rules applied" below). Ending rewritten to be more
+rewarding for viewers: the hero is rewarded, not just the bully denied.
 Research basis: `docs/19-analysis-round7.md` + dialogue/slang research (see end of this doc).
-Target length **40–45 s**, **~90 spoken words** (125–150 wpm natural + pauses).
+Target length **40–45 s**, **~93 spoken words** (125–150 wpm natural + pauses).
 
 ## Concept (unchanged, one sentence a child can repeat)
 
 *Red picks up a lost puppy — a bigger kid screams it's stolen — Red asks one question — the
 answer ruins him.* Stakes clear (Red blamed for a crime; the puppy scared and lost); question
-planted at 8 s (*is the dog really his?*), answered only at the end. Emotional core: the dog
-chooses Red. Loop: opening = Red holding the puppy; ending = puppy nuzzling Red, final frame
-echoes the opening.
+planted at 8.4 s (*is the dog really his?*), answered only at the end. Emotional core: the dog
+chooses Red, and Red is rewarded for doing the right thing. Loop: opening = Red holding the
+puppy; ending = Red walking home with the puppy and its owner — final frame echoes the opening.
 
-## Final script v2 (~90 words, ≈42–45 s)
+## Final script v3 (~93 words, ≈42–45 s)
 
 | # | Time | Who | Line |
 |---|---|---|---|
@@ -35,14 +37,22 @@ echoes the opening.
 | 16 | 31.2 | Red | He wasn't lost. He was waiting for someone nice. |
 | 17 | 35.4 | BULLY | Can I at least hold the leash? |
 | 18 | 37.4 | GIRL | No. |
+| 19 | 39.2 | GIRL | But you can walk him home. |
 
 Hard cut. No outro, no CTA, no subscribe ask, no "watch till the end".
+
+### Ending tweak (user request: "more rewarding for viewers")
+The old ending stopped on the bully's defeat ("No."). The new ending adds the payoff beat:
+after "No.", the girl invites Red to walk the dog home. The bully is denied, but Red — the
+viewer's hero — is *rewarded*: the dog chose him and he gets to walk it home with its owner.
+Warm, shareable, and it makes the loop land (final frame = Red holding the puppy, walking off
+with the girl and Biscuit, echoing the opening).
 
 ### Timing notes
 - Hook zone (0–6 s): fast, tight, no lead-in — conflict + scream in frame 1.
 - Body (6–23 s): steady volleys, short lines.
 - Reveal (23–35 s): slower; pause before "…Twice" and before "He wasn't lost."
-- Ending (35–40 s): quick exchange, hard cut on "No."
+- Ending (35–42 s): quick exchange, then the warm reward beat, hard cut on the final frame.
 
 ## Human-dialogue rules applied (from the research)
 
@@ -69,8 +79,9 @@ Hard cut. No outro, no CTA, no subscribe ask, no "watch till the end".
 - **Act 1 Hook (0–6 s):** conflict in the first line; the scream at 2.2 s. No lead-in words.
 - **Act 2 Buildup (6–23 s):** name question at 8.4 s; wrong guesses + crowd laughing; visible clue
   paid off at 14.6 s; midpoint twist = the collapsing lies.
-- **Act 3 Resolution (23–40 s):** owner arrives, emotional beat (dog chooses Red, "He was waiting
-  for someone nice"), hard-cut exchange ending on "No." — the proven wallet-style ending.
+- **Act 3 Resolution (23–42 s):** owner arrives, emotional beat (dog chooses Red, "He was waiting
+  for someone nice"), bully shut down, Red rewarded ("But you can walk him home."), hard-cut on the
+  loop frame — the proven wallet-style ending plus a warm reward.
 - **Loop:** final frame echoes the opening (Red holding the puppy) for replays.
 
 ## Shot plan (9 shots, 1080×1920, pattern break every 2–4 s)
@@ -89,7 +100,8 @@ Hard cut. No outro, no CTA, no subscribe ask, no "watch till the end".
    nuzzles him. Warm light. SFX: bell, wobble.
 8. **27.6–35.4** — Girl hugs the dog, thanks Red; Red's "He was waiting for someone nice."
    Emotional beat.
-9. **35.4–40** — "Can I at least hold the leash?" / "No." Hard cut to the opening composition
+9. **35.4–42** — "Can I at least hold the leash?" / "No." / "But you can walk him home." Dog
+   nuzzles Red; Red walks off with the girl and Biscuit; hard cut to the opening composition
    (Red holding the puppy) for the loop.
 
 ## Voices (per user instruction: reuse the old proven voices; short-6 voices not used)
@@ -103,16 +115,17 @@ Hard cut. No outro, no CTA, no subscribe ask, no "watch till the end".
 ## Production notes
 
 - Engine fixes from `docs/19-analysis-round7.md` Part 5 must be applied **before** rendering:
-  fixed walk/run cycle (feet plant, no sliding), animated NPCs (idle/walk/react), true Roblox-style
-  Red (blocky hoodie, moving sleeves, expressive face decals), bright town (sky, sun, shops, trees,
-  clouds), camera pattern breaks, SFX on every gag, new music bed.
+  fixed walk/run cycle (two-segment legs, knees, feet plant — no sliding), animated NPCs
+  (idle/walk/react), true Roblox-style Red (blocky hoodie, moving sleeves, expressive face
+  decals), bright town (sky, sun, shops, trees, clouds), camera pattern breaks, SFX on every
+  gag, new music bed.
 - Captions: clean stroked style (shorts #1–#3), speaker colour-coding, word-by-word highlight,
   no overlays.
 
 ## Dialogue/slang research sources (this rewrite)
 
-- Roblox episode scripting tips — natural dialogue, contractions, slang "if it fits, don't overdo it",
-  snappy lines, let actions carry weight. https://robloxepisodescript.pages.dev/
+- Roblox episode scripting tips — natural dialogue, contractions, slang "if it fits, don't overdo
+  it", snappy lines, let actions carry weight. https://robloxepisodescript.pages.dev/
 - Captions.ai — script word counts: 15 s ≈ 35–50 words, 60 s ≈ 130–150 words; write how you talk;
   read every line aloud. https://captions.ai/blog/how-to-write-short-form-video-scripts
 - AIVoicepedia — breath lines, micro/reveal pauses, pacing zones (hook fast, reveal slow),

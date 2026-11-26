@@ -62,7 +62,7 @@ def face_decals(f, skin, hair, age=0.0):
 
 def character(sc, pos, yaw=0, pose=None, look=None, shadow=True, hero=False, nohead=False):
     _start = len(sc.objs)
-    p = dict(al=(0, 0), ar=(0, 0), ll=0, lr=0, head=(0, 0), lean=0, y=0, roll=0, pitch=0)
+    p = dict(al=(0, 0), ar=(0, 0), ll=0, lr=0, kll=0, klr=0, dx=0, head=(0, 0), lean=0, y=0, roll=0, pitch=0)
     p.update(pose or {})
     L = dict(skin=SKIN, shirt=(200, 50, 50), pants=(45, 60, 110), hair=(70, 45, 30), style='short', gray=0.0, age=0.0,
              scale=1.0, head=1.0, cap=False, gown=False, face={}, sleeves='long', logo=None, shoes=(40, 40, 45), streak=0.0)
@@ -73,16 +73,18 @@ def character(sc, pos, yaw=0, pose=None, look=None, shadow=True, hero=False, noh
     sil = L.get('sil')
     if sil: skin = hair = shirt = pants = sil; L['shoes'] = sil; L['logo'] = None; L['streak'] = 0
     sc_ = L['scale']
-    root = T(*pos) @ RY(yaw) @ RZ(p['roll']) @ RX(p['pitch']) @ S(sc_) @ T(0, p['y'], 0)
+    root = T(*pos) @ RY(yaw) @ RZ(p['roll']) @ RX(p['pitch']) @ S(sc_) @ T(p['dx'], p['y'], 0)
     kw = dict(shadow=shadow)
-    # legs
-    for sx, a in ((1, p['ll']), (-1, p['lr'])):
+    # legs (two-segment with knee bend; feet plant on the ground, no sliding)
+    for sx, a, k in ((1, p['ll'], p['kll']), (-1, p['lr'], p['klr'])):
         Ml = root @ T(sx * .5, 2, 0) @ RX(-a)
         if L['gown']:
             sc.box(Ml @ T(0, -1, 0), (.98, 2, .98), pants, **kw)
         else:
-            sc.box(Ml @ T(0, -.85, 0), (.98, 1.7, .98), pants, **kw)
-            sc.box(Ml @ T(0, -1.85, .04), (1.0, .3, 1.08), L['shoes'], **kw)
+            sc.box(Ml @ T(0, -.47, 0), (.62, .94, .62), pants, **kw)              # thigh
+            Km = Ml @ T(0, -.94, 0) @ RX(-k)                                      # knee joint
+            sc.box(Km @ T(0, -.47, 0), (.54, .94, .54), pants, **kw)              # shin
+            sc.box(Km @ T(0, -.94, .05), (.95, .32, 1.04), L['shoes'], **kw)      # shoe
     Mt = root @ T(0, 2, 0) @ RX(p['lean'])
     dec = []
     if L['gown'] and not sil:
@@ -131,12 +133,28 @@ def character(sc, pos, yaw=0, pose=None, look=None, shadow=True, hero=False, noh
     if hero: sc.mark_hero(_start)
     return dict(root=root, torso=Mt, head=Mh, hand_l=hands[1], hand_r=hands[-1])
 
-def walk(t, rate=2.0, amp=32):
-    s = math.sin(t * rate * 2 * math.pi) * amp
-    return dict(ll=s, lr=-s, al=(-s * .9, 2), ar=(s * .9, 2), y=abs(math.cos(t * rate * 2 * math.pi)) * .08)
-def run(t, rate=3.0, amp=55):
-    s = math.sin(t * rate * 2 * math.pi) * amp
-    return dict(ll=s, lr=-s, al=(-s, 4), ar=(s, 4), lean=12, y=abs(math.cos(t * rate * 2 * math.pi)) * .2)
+def _footy(a, k):
+    return 2 - .94 * math.cos(math.radians(a)) - .94 * math.cos(math.radians(a + k))
+def walk(t, rate=2.0, amp=30):
+    th = t * rate * 2 * math.pi
+    s = math.sin(th)
+    ll, lr = amp * s, -amp * s
+    kll = max(0.0, s) * 58.0      # knee bends on the forward swing -> foot lifts
+    klr = max(0.0, -s) * 14.0     # back leg stays near-straight
+    ymin = min(_footy(ll, kll), _footy(lr, klr))
+    bob = abs(math.cos(th)) * .07
+    return dict(ll=ll, lr=lr, kll=kll, klr=klr, al=(-s * .9, 2), ar=(s * .9, 2),
+                dx=-s * .35, y=bob - max(0.0, ymin - .15))
+def run(t, rate=3.2, amp=46):
+    th = t * rate * 2 * math.pi
+    s = math.sin(th)
+    ll, lr = amp * s, -amp * s
+    kll = max(0.0, s) * 72.0
+    klr = max(0.0, -s) * 16.0
+    ymin = min(_footy(ll, kll), _footy(lr, klr))
+    bob = abs(math.cos(th)) * .1
+    return dict(ll=ll, lr=lr, kll=kll, klr=klr, al=(-s, 5), ar=(s, 5), lean=12,
+                dx=-s * .5, y=bob - max(0.0, ymin - .15))
 def idle(t, ph=0):
     b = math.sin(t * 2.2 + ph)
     return dict(al=(b * 2, 3 + b), ar=(-b * 2, 3 + b), y=b * .015, head=(math.sin(t * .9 + ph) * 4, 0))
