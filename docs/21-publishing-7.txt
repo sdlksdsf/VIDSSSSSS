@@ -1,0 +1,31 @@
+SHORT 7 PUBLISHING PACK — "He Said I Stole His Dog… 💀"
+Video: render/ (to be rendered after script approval — target 43 s, 1080x1920, 24 fps)
+Basis: docs/19-analysis-round7.md (wallet-short skeleton + 2026 algorithm rules) and
+docs/20-script-7.md (script, shot plan, voices).
+
+=== YOUTUBE SHORTS ===
+Title:    He Said I Stole His Dog… 💀 #roblox #robloxshorts
+Desc:     I picked up a lost puppy off the sidewalk — and a bigger kid grabbed my arm and
+          screamed that I stole his dog. So I asked one simple question. His answer
+          ruined everything. #roblox #shorts #animation #funny #dog
+Tags:     roblox, roblox shorts, shorts, animation, funny, dog, cute, story,
+          kids animation, funny story, entertainment
+Pinned comment: If you lost a dog, would you remember its name? 👇
+
+=== TIKTOK ===
+Title:    He said I stole his dog… 💀🐕 #roblox #robloxshorts
+Desc:     I picked up a lost puppy and a kid screamed I stole him. So I asked: what's
+          his name? #roblox #robloxshorts #shorts #funny #animation #dog #cute
+Tags:     roblox, robloxshorts, shorts, funny, animation, dog, cute, story
+
+=== POSTING NOTES ===
+- Cover frame: about 2.4 s (the bully grabbing Red's arm, screaming "THIEF!") — the
+  conflict frame, same strategy as the wallet short's cover.
+- Title keeps the proven "He Said I Stole His ____… 💀" format that already performed.
+- No "watch till the end", no "like and subscribe", no "thanks for watching", no
+  "stop scrolling" anywhere — the "No." punchline ending rewards watching to the end.
+- Loop: the final frame echoes the opening frame (Red holding the puppy), which
+  drives replays — the strongest velocity signal in the 2026 Shorts algorithm.
+- TikTok: mark "AI-generated content" if the platform asks.
+- Expected hook: conflict + scream in the first 3 seconds, no lead-in words —
+  targeting a first-2-second swipe-away rate under 40% and 70%+ retention.
