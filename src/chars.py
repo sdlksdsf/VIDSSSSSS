@@ -81,10 +81,10 @@ def character(sc, pos, yaw=0, pose=None, look=None, shadow=True, hero=False, noh
         if L['gown']:
             sc.box(Ml @ T(0, -1, 0), (.98, 2, .98), pants, **kw)
         else:
-            sc.box(Ml @ T(0, -.47, 0), (.62, .94, .62), pants, **kw)              # thigh
+            sc.box(Ml @ T(0, -.47, 0), (.78, .94, .78), pants, **kw)              # thigh (blocky)
             Km = Ml @ T(0, -.94, 0) @ RX(-k)                                      # knee joint
-            sc.box(Km @ T(0, -.47, 0), (.54, .94, .54), pants, **kw)              # shin
-            sc.box(Km @ T(0, -.94, .05), (.95, .32, 1.04), L['shoes'], **kw)      # shoe
+            sc.box(Km @ T(0, -.47, 0), (.66, .94, .66), pants, **kw)              # shin (blocky)
+            sc.box(Km @ T(0, -.94, .05), (1.05, .34, 1.14), L['shoes'], **kw)     # shoe
     Mt = root @ T(0, 2, 0) @ RX(p['lean'])
     dec = []
     if L['gown'] and not sil:
@@ -139,8 +139,8 @@ def walk(t, rate=2.0, amp=30):
     th = t * rate * 2 * math.pi
     s = math.sin(th)
     ll, lr = amp * s, -amp * s
-    kll = max(0.0, s) * 58.0      # knee bends on the forward swing -> foot lifts
-    klr = max(0.0, -s) * 14.0     # back leg stays near-straight
+    kll = max(0.0, s) * 8.0       # Roblox-stiff knees: barely any bend
+    klr = max(0.0, -s) * 4.0
     ymin = min(_footy(ll, kll), _footy(lr, klr))
     bob = abs(math.cos(th)) * .07
     return dict(ll=ll, lr=lr, kll=kll, klr=klr, al=(-s * .9, 2), ar=(s * .9, 2),
@@ -149,8 +149,8 @@ def run(t, rate=3.2, amp=46):
     th = t * rate * 2 * math.pi
     s = math.sin(th)
     ll, lr = amp * s, -amp * s
-    kll = max(0.0, s) * 72.0
-    klr = max(0.0, -s) * 16.0
+    kll = max(0.0, s) * 12.0
+    klr = max(0.0, -s) * 6.0
     ymin = min(_footy(ll, kll), _footy(lr, klr))
     bob = abs(math.cos(th)) * .1
     return dict(ll=ll, lr=lr, kll=kll, klr=klr, al=(-s, 5), ar=(s, 5), lean=12,

@@ -1,4 +1,4 @@
-"""Short 7 world: bright sunny town, the puppy, the three characters, animated crowd."""
+"""Short 7 world: bright sunny town, the puppy, the three characters, animated crowd (no collisions)."""
 import math, random, sys
 import numpy as np
 sys.path.insert(0, 'src'); sys.path.insert(0, 'short2')
@@ -25,8 +25,8 @@ def clouds(sc, t):
 
 # ---------------------------------------------------------------- bright town street
 SHOP = [(255, 120, 90), (90, 200, 255), (255, 200, 60), (110, 230, 120), (230, 110, 220), (255, 150, 40), (70, 220, 200), (200, 110, 240)]
-def town7(sc, t, walkers=10):
-    """Bright pedestrian street: sidewalk, shops, trees, bench, fountain, crowd."""
+def town7(sc, t, walkers=8):
+    """Bright pedestrian street. Crowd uses spaced lanes so nobody walks through anyone."""
     base(sc, (96, 190, 90))                                   # grass
     tiles(sc, -14, 14, -60, 16, 3, (205, 200, 190), (196, 190, 182))   # sidewalk
     tiles(sc, -14, 14, -60, -6, 3, (120, 116, 128), (128, 124, 136))    # road
@@ -47,30 +47,34 @@ def town7(sc, t, walkers=10):
         tree7(sc, x, z, s, t)
     for i, z in enumerate((-6, -18, -30, -42)):
         for sd in (-1, 1): stringlights(sc, z, 1.0, y=10.5, ph=i, t=t)
-    # bench + fountain + bin
     bench(sc, -6.5, -10)
     fountain7(sc, 0, -6, t)
     clouds(sc, t)
-    # crowd: walkers + reactors
-    for i in range(walkers):
-        ph = i * 1.7
-        z = ((t * 1.6 + ph) % 26) - 13
-        x = (-10.5 if i % 2 == 0 else 10.5) + (1.2 if i % 3 == 0 else 0)
-        w = walk(t + ph * .3, rate=1.9 + (i % 3) * .2, amp=26 + (i % 3) * 4)
-        L = flook(i + 30, kid=(i % 2 == 0), face=dict(eyes='open', mouth='smile'))
-        L.update(scale=.72 + (i % 4) * .04, head=1.16, sleeves='short')
+    # ---- crowd: 4 lanes (2 walkers each), spaced in z so they never overlap
+    lanes = [(-9.8, 0.0), (-8.2, 2.3), (8.2, 1.1), (9.8, 3.4)]
+    for li, (x, ph) in enumerate(lanes):
+        for j in range(2):
+            z = ((t * 1.1 + ph + j * 4.6) % 16) - 8
+            yaw = 0 if x < 0 else 180
+            w = walk(t + li * .7 + j * .3, rate=1.3, amp=20)
+            L = flook(li * 8 + j + 30, kid=(li % 2 == 0), face=dict(eyes='open', mouth='smile'))
+            L.update(scale=.72 + ((li + j) % 4) * .04, head=1.16, sleeves='short')
+            character(sc, (x, 0, z), yaw, w, L)
+    # ---- two mid-side strollers, kept out of the action zone
+    for i, (x, ph) in enumerate(((-5.2, 1.0), (5.2, 2.5))):
+        z = ((t * .9 + ph) % 14) - 10
         yaw = 0 if x < 0 else 180
+        w = walk(t + i * .5, rate=1.2, amp=18)
+        L = flook(i + 50, kid=True, face=dict(eyes='open', mouth='smile'))
+        L.update(scale=.74, head=1.16, sleeves='short')
         character(sc, (x, 0, z), yaw, w, L)
-    # reactors near the action: turning heads, pointing
-    for i, (x, z, yaw) in enumerate(((-7.5, -2.5, 35), (-8.5, -4.5, 30), (7.5, -3.0, -35), (8.5, -5.0, -30), (-6.5, -6.5, 40))):
+    # ---- background reactors near the action (fixed, spread out)
+    for i, (x, z, yaw) in enumerate(((-6.8, -1.0, 35), (-7.6, -3.6, 30), (6.8, -1.6, -35), (7.6, -4.2, -30))):
         react = .5 + .5 * math.sin(t * 2 + i)
         face = dict(eyes='wide', mouth='open') if react > .75 else dict(eyes='open', mouth='smile')
         L = flook(i + 60, kid=True, face=face)
         L.update(scale=.74, head=1.16, sleeves='short')
-        pose = dict(idle(t + i))
-        character(sc, (x, 0, z), yaw, pose, L)
-        if i % 2 == 0:   # pointing arm
-            character(sc, (x, 0, z), yaw, dict(idle(t + i), al=(70, 8)), L)
+        character(sc, (x, 0, z), yaw, dict(idle(t + i)), L)
 
 def tree7(sc, x, z, s=1.0, t=0):
     sway = math.sin(t * 1.3 + x) * 2.0
@@ -95,40 +99,48 @@ def fountain7(sc, x, z, t):
         a = t * 3 + i * 1.05
         sc.sprite((x + math.cos(a) * 2.2, 1.4 + math.sin(a * 2) * .5, z + math.sin(a) * 2.2), .18, .18, (200, 235, 255), shadow=False, bias=-2)
 
-# ---------------------------------------------------------------- the puppy
+# ---------------------------------------------------------------- the puppy (small, Roblox-style)
 PUPPY_C = (238, 205, 150); PUPPY_D = (190, 140, 90); COLLAR = (230, 60, 70)
-def puppy(sc, pos, yaw, t, wag=1.0, cry=0.0, leap=0.0, nuzzle=0.0, tag=1.0):
+def puppy(sc, pos, yaw, t, s=.62, wag=1.0, cry=0.0, leap=0.0, nuzzle=0.0, tag=1.0):
+    """pos = body centre. s scales the whole pup (feet at pos_y - 1.0*s)."""
     M = T(*pos) @ RY(yaw)
-    b = abs(math.sin(t * 14)) * .1 * wag
-    M = M @ T(0, b + leap, 0)
-    sc.box(M @ T(0, 1.0, 0), (1.0, .85, 1.9), PUPPY_C)                       # body
+    b = abs(math.sin(t * 14)) * .1 * s * wag
+    M = M @ T(0, b + leap * s, 0)
+    sc.box(M @ T(0, 1.0 * s, 0), (1.0 * s, .85 * s, 1.9 * s), PUPPY_C)                 # body
     for i, (x, z) in enumerate(((-.3, .65), (.3, .65), (-.3, -.65), (.3, -.65))):
         a = 0 if wag < .2 else math.sin(t * 14 + (0 if i in (0, 3) else math.pi)) * 30
-        if not cry: sc.box(M @ T(x, .7, z) @ RX(a) @ T(0, -.34, 0), (.28, .72, .28), PUPPY_D)
-    # tail (wags hard)
+        if not cry: sc.box(M @ T(x * s, .7 * s, z * s) @ RX(a) @ T(0, -.34 * s, 0), (.28 * s, .72 * s, .28 * s), PUPPY_D)
     tw = math.sin(t * 16) * 40 * wag
-    Mt = M @ T(0, 1.15, -.95) @ RX(-60 + tw)
-    sc.box(Mt @ T(0, .35, 0), (.18, .7, .18), PUPPY_C, shadow=False)
-    # head
-    Mh = M @ T(0, 1.35, .95) @ RX(-8 + cry * 10 + nuzzle * -14)
-    sc.prism(Mh, .85, .8, PUPPY_C, n=14, decals=[('+z', [
+    Mt = M @ T(0, 1.15 * s, -.95 * s) @ RX(-60 + tw)
+    sc.box(Mt @ T(0, .35 * s, 0), (.18 * s, .7 * s, .18 * s), PUPPY_C, shadow=False)
+    Mh = M @ T(0, 1.35 * s, .95 * s) @ RX(-8 + cry * 10 + nuzzle * -14)
+    sc.prism(Mh, .85 * s, .8 * s, PUPPY_C, n=14, decals=[('+z', [
         (ell(-.2, .1, .07, .09, 8), (28, 28, 32)), (ell(.2, .1, .07, .09, 8), (28, 28, 32)),
         (ell(0, -.14, .1, .06, 8), (40, 40, 46)),
         (rect(0, -.28, .18, .05) if cry > .3 else ell(0, -.18, .06, .04, 8), (40, 40, 46))])])
-    sc.box(Mh @ T(0, .0, -.8), (1.0, .8, .16), PUPPY_D, shadow=False)            # snout front? (ears)
     for sx in (-1, 1):
-        sc.box(Mh @ T(sx * .5, .45, -.35) @ RX(-40 + 10 * math.sin(t * 9 + sx)), (.16, .55, .3), PUPPY_D, shadow=False)   # floppy ears
-    # collar + glinting tag
-    sc.box(Mh @ T(0, -.5, .62), (1.02, .22, .98), COLLAR, shadow=False, bias=-.1)
+        sc.box(Mh @ T(sx * .5 * s, .45 * s, -.35 * s) @ RX(-40 + 10 * math.sin(t * 9 + sx)), (.16 * s, .55 * s, .3 * s), PUPPY_D, shadow=False)
+    sc.box(Mh @ T(0, -.5 * s, .62 * s), (1.02 * s, .22 * s, .98 * s), COLLAR, shadow=False, bias=-.1)
     if tag > .02:
         gl = .5 + .5 * math.sin(t * 9)
-        _tp = xf(Mh, [(0, -.5, .95)])[0]
-        sc.sprite(_tp, .22, .22, mix((180, 150, 60), (255, 240, 120), gl), shadow=False, bias=-.2)
+        _tp = xf(Mh, [(0, -.5 * s, .95 * s)])[0]
+        sc.sprite(_tp, .22 * s, .22 * s, mix((180, 150, 60), (255, 240, 120), gl), shadow=False, bias=-.2)
 
-def leash(sc, pos, yaw, t, held=True):
-    """Thin leash from (pos) toward the holder's hand."""
-    a = math.sin(t * 2) * 3
-    sc.box(T(*pos) @ RY(yaw) @ RX(a), (.06, .06, 2.6), (60, 60, 70), shadow=False, bias=-.5)
+def hold_puppy(sc, rc, t, wag=1.0, cry=0.0, leap=0.0, nuzzle=0.0, tag=1.0, off=(-.35, -.4, .5)):
+    """Puppy held IN FRONT of the hand: the hand grips the pup's back, they never merge."""
+    hp = rc['hand_r']
+    p = (hp[0] + off[0], hp[1] + off[1], hp[2] + off[2])
+    puppy(sc, p, math.degrees(math.atan2(0, 1)), t, wag=wag, cry=cry, leap=leap, nuzzle=nuzzle, tag=tag)
+
+def leash(sc, a, b, t):
+    """Leash cord from point a to point b - a chain of small boxes along the line."""
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    L = float(np.linalg.norm(b - a))
+    n = max(2, int(L / .12))
+    for i in range(n + 1):
+        u = i / n
+        p = a + (b - a) * u
+        sc.box(T(*p), (.07, .07, .07), (55, 55, 65), shadow=False, bias=-.2)
 
 # ---------------------------------------------------------------- characters
 REDL = dict(shirt=(238, 48, 48), pants=(44, 74, 190), hair=(84, 50, 30), skin=(242, 194, 154),
@@ -151,7 +163,6 @@ GIRLL = dict(shirt=(255, 130, 190), pants=(120, 90, 160), hair=(245, 190, 90), s
 def girl(sc, pos, yaw=0, pose=None, face=None, **o):
     L = dict(GIRLL); L['face'] = face or dict(eyes='happy', mouth='smile', brows='up'); L.update(o)
     c = character(sc, pos, yaw, pose, L)
-    # twin-tail hair
     Mh = c['head']
     for sx in (-1, 1):
         sw = math.sin(_t_now[0] * 4 + sx) * 6
@@ -164,7 +175,7 @@ def set_t(v): _t_now[0] = v
 def crowd_laugh(sc, t, seed=3):
     r = random.Random(seed)
     for i in range(6):
-        x = -9 + i * 3.2; z = -8 - (i % 3) * 2
+        x = -9.2 + i * 3.4; z = -9.0 - (i % 3) * 2.2
         L = flook(i + 80, kid=True, face=dict(eyes='happy', mouth='open'))
         L.update(scale=.73, head=1.15, sleeves='short')
         pose = dict(idle(t + i * .7)); pose['y'] -= .02 * math.sin(t * 8 + i)

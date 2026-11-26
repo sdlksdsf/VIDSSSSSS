@@ -1,4 +1,4 @@
-"""Short 7: 'He Said I Stole His Dog…' - shots, clean captions, renderer."""
+"""Short 7: 'He Said I Stole His Dog…' - shots (rebuilt, properly framed), clean captions, renderer."""
 import json, math, random, sys, os
 sys.path.insert(0, 'src'); sys.path.insert(0, 'short2'); sys.path.insert(0, 'short7')
 import numpy as np
@@ -70,167 +70,161 @@ def captions(img, t):
         y += size * 1.1
     return img
 
-# ---------------------------------------------------------------- overlays
+# ---------------------------------------------------------------- overlays (subtle, no flash/shake)
 def PP(**k):
-    d = dict(sat=1.3, bloom=.45, vig=.16, con=1.06, tint=(1.05, 1.0, .96)); d.update(k); return d
-
-# ---------------------------------------------------------------- helpers
-def hold_puppy(sc, rc, t, wag=1.0, cry=0.0, leap=0.0, nuzzle=0.0, tag=1.0, off=(0, 0, 0)):
-    hp = rc['hand_r']
-    p = (hp[0] + off[0], hp[1] + off[1], hp[2] + off[2])
-    puppy(sc, p, yaw_to(p, (hp[0], hp[1], hp[2] + 1)), t, wag=wag, cry=cry, leap=leap, nuzzle=nuzzle, tag=tag)
-
-def bully_scream_pose(t, grab=0.0):
-    return dict(al=(70 + grab * 20, 14), ar=(-30, 30), head=(10, -6), y=.02 * math.sin(t * 9),
-                ll=10 + grab * 8, lr=-10 - grab * 8)
+    d = dict(sat=1.28, bloom=.38, vig=.14, con=1.05, tint=(1.04, 1.0, .97)); d.update(k); return d
 
 # ---------------------------------------------------------------- shots
-PULL = 1.5
+# Framing: wide shots use fov 52 at z~12-13 (fits the whole street + 3 characters),
+# medium fov 48-50 at z~9-10, close fov 40 at z~5-8 (puppy + tag readable, never fills the frame).
+PULL = 1.35
 class Cam2(Cam):
     def __init__(s, pos, target, fov=40, roll=0, pull=None):
         pos = V(*pos); target = V(*target); Cam.__init__(s, target + (pos - target) * (pull or PULL), target, fov, roll)
 
-def A0(lt, d, t):       # 0-2.2: hook - pickup, grab, scream
+def A0(lt, d, t):       # 0-3.6: hook - pickup, grab, scream
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    # Red crouching, lifting the crying puppy
     lift = ease_out(clamp(lt / .5))
-    pose = dict(al=(40 + 30 * lift, 8), ar=(-50 - 20 * lift, 18), head=(8, 4), y=-.45 + .3 * lift,
+    pose = dict(al=(55 + 25 * lift, 8), ar=(-50 - 20 * lift, 18), head=(8, 4), y=-.45 + .3 * lift,
                 ll=22, lr=-22)
     rc = red(sc, (-.4, 0, 3.1), 10, pose, F('R', t, eyes='open', mouth='smile', brows='up'))
-    pw = (rc['hand_r'][0], .25 + lift * (rc['hand_r'][1] - .25), rc['hand_r'][2])
+    # puppy on the ground, lifted to the hand
+    pw = (rc['hand_r'][0], .12 + lift * (rc['hand_r'][1] - .12), rc['hand_r'][2] + .55)
     puppy(sc, pw, yaw_to(pw, (pw[0], pw[1], pw[2] + 1)), t, wag=.4 + .6 * lift, cry=1 - .8 * lift, tag=.3 + .7 * lift)
-    # bully lunging in, grabbing Red's arm, screaming
+    # bully lunging in, arm reaching across to grab Red's arm (bodies stay apart)
     grab = pulse(lt, .15, .35)
-    bc = bully(sc, (-2.5, 0, 3.5), yaw_to((-2.5, 0, 3.5), (-.4, 0, 3.1)), bully_scream_pose(t, grab),
-               F('B', t, **SCREAM))
-    sh = shake(t, .12 * grab)
-    cam = Cam2(V(.3, 3.3, lerp(8.0, 6.6, ease_out(lt / d))) + sh, V(-.6, 2.6, 2.7), 46)
-    return sc, cam, PP(flash=.18 * pulse(lt, .1, .1))
+    bc = bully(sc, (-2.4, 0, 3.6), yaw_to((-2.4, 0, 3.6), (-.4, 0, 3.1)),
+               dict(al=(105 + grab * 15, 14), ar=(-30, 30), head=(12, -8), y=.03 * math.sin(t * 9),
+                    ll=12, lr=-12), F('B', t, **SCREAM))
+    cam = Cam2(V(.6, 4.3, lerp(12.6, 11.8, ease_out(lt / d))), V(-1.3, 3.0, 2.9), 52)
+    return sc, cam, PP()
 
-def A1a(lt, d, t):      # 2.2-6.2: wide - shake, crowd, puppy
+def A1a(lt, d, t):      # 3.6-6.2: wide - shake, crowd, puppy
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
     rc = red(sc, (-.4, 0, 3.0), 10, dict(al=(60, 10), ar=(-45, 20), head=(6, 4), y=-.15, ll=14, lr=-14),
              F('R', t, eyes='wide', mouth='o', brows='up'))
     hold_puppy(sc, rc, t, wag=1.2, cry=.6, tag=1)
-    bc = bully(sc, (-2.3, 0, 3.4), yaw_to((-2.3, 0, 3.4), (-.4, 0, 3.0)),
-               dict(al=(85, 12), ar=(-25, 30), head=(12, -8), y=.03 * math.sin(t * 8), ll=12, lr=-12),
+    bc = bully(sc, (-2.4, 0, 3.5), yaw_to((-2.4, 0, 3.5), (-.4, 0, 3.0)),
+               dict(al=(95, 12), ar=(-25, 30), head=(12, -8), y=.03 * math.sin(t * 8), ll=12, lr=-12),
                F('B', t, **SCREAM))
     crowd_laugh(sc, t, 7)
-    cam = Cam2(V(-.2, 4.4, lerp(9.6, 8.6, lt / d)), V(-1.2, 2.9, 2.8), 44)
+    cam = Cam2(V(.2, 4.5, lerp(13.2, 12.6, lt / d)), V(-1.2, 3.0, 2.9), 52)
     return sc, cam, PP()
 
 def A1b(lt, d, t):      # 6.2-8.4: bully confident, push-in on the question
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    bc = bully(sc, (-2.4, 0, 3.3), yaw_to((-2.4, 0, 3.3), (-.4, 0, 3.0)),
-               dict(al=(40, 20), ar=(-20, 30), head=(6, -4), y=.02 * math.sin(t * 7), ll=8, lr=-8),
+    bc = bully(sc, (-2.4, 0, 3.4), yaw_to((-2.4, 0, 3.4), (-.4, 0, 3.0)),
+               dict(al=(45, 20), ar=(-20, 30), head=(6, -4), y=.02 * math.sin(t * 7), ll=8, lr=-8),
                F('B', t, eyes='open', mouth='grin', brows='up'))
     k = ease_out(clamp((lt - .2) / (d - .2)))
     rc = red(sc, (-.3, 0, 3.0), 10, dict(al=(55, 10), ar=(-40, 18), head=(10, 4), y=.02 * math.sin(t * 8), ll=6, lr=-6),
              F('R', t, eyes='wide', mouth='o', brows='up'))
     hold_puppy(sc, rc, t, wag=.8, cry=.3, tag=1)
-    cam = Cam2(V(-.4, 3.5, lerp(7.6, 5.6, k)), V(-.8, 2.9, 2.7), 44)
+    cam = Cam2(V(-1.2, 3.7, lerp(10.6, 9.6, k)), V(-1.7, 2.9, 2.8), 50)
     return sc, cam, PP()
 
 def C(lt, d, t):        # 8.4-14.6: three wrong names, crowd laughing
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    rc = red(sc, (-.2, 0, 3.0), 10, dict(al=(50, 12), ar=(-35, 18), head=(4, 4), y=.02 * math.sin(t * 9), ll=6, lr=-6),
+    rc = red(sc, (-.3, 0, 3.0), 10, dict(al=(50, 12), ar=(-35, 18), head=(4, 4), y=.02 * math.sin(t * 9), ll=6, lr=-6),
              F('R', t, eyes='wide', mouth='o', brows='up'))
     hold_puppy(sc, rc, t, wag=1.4, cry=.2, tag=1)
-    guess = clamp(lt / d * 3)          # 0,1,2 -> three guesses
+    guess = clamp(lt / d * 3)
     fi = int(guess); lf = guess - fi
     ang = [-8, 6, -3][min(fi, 2)]
-    bc = bully(sc, (-2.4, 0, 3.3), yaw_to((-2.4, 0, 3.3), (-.2, 0, 3.0)),
-               dict(al=(50 + 25 * math.sin(t * 14), 20), ar=(-20 - 20 * lf, 30),
+    bc = bully(sc, (-2.4, 0, 3.4), yaw_to((-2.4, 0, 3.4), (-.3, 0, 3.0)),
+               dict(al=(55 + 25 * math.sin(t * 14), 20), ar=(-20 - 20 * lf, 30),
                     head=(14 * math.sin(t * 12) + ang, -6 - 10 * lf), y=.04 * math.sin(t * 9), ll=8, lr=-8),
                F('B', t, **(SCREAM if fi == 0 else dict(eyes='wide', mouth='open', brows='up'))))
     crowd_laugh(sc, t, 11 + fi)
-    cam = Cam2(V(-1.6, 3.2, lerp(6.4, 5.4, ease_out(clamp(lt / d)))), V(-2.2, 2.7, 2.9), 42)
-    return sc, cam, PP(sat=1.32, bloom=.5)
+    cam = Cam2(V(-1.9, 3.5, lerp(9.8, 9.0, ease_out(clamp(lt / d)))), V(-2.4, 2.8, 2.8), 46)
+    return sc, cam, PP(sat=1.3, bloom=.42)
 
-def D(lt, d, t):        # 14.6-17.4: the tag glints "Biscuit"
+def D(lt, d, t):        # 14.6-17.4: the tag glints "Biscuit" (readable, puppy never fills the frame)
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    rc = red(sc, (-.2, 0, 3.0), 10, dict(al=(45, 10), ar=(-40, 18), head=(2, 2), y=.02 * math.sin(t * 8), ll=6, lr=-6),
+    rc = red(sc, (-.3, 0, 3.0), 10, dict(al=(45, 10), ar=(-40, 18), head=(2, 2), y=.02 * math.sin(t * 8), ll=6, lr=-6),
              F('R', t, eyes='wide', mouth='o', brows='up'))
     hold_puppy(sc, rc, t, wag=.5, cry=.1, tag=1 + .8 * math.sin(t * 9))
     k = ease_out(clamp(lt / .6))
-    cam = Cam2(V(-.1, 2.4, lerp(6.2, 4.0, k)), V(-.1, 1.9, 2.8), 40)
-    return sc, cam, PP(flash=.25 * pulse(lt, .2, .3), bloom=.6)
+    cam = Cam2(V(-.1, 2.7, lerp(8.2, 7.2, k)), V(-.1, 2.0, 3.0), 40)
+    return sc, cam, PP(bloom=.45)
 
-def E(lt, d, t):        # 17.4-26.4: Biscuit! no cap, window, twice - volleys
+def E(lt, d, t):        # 17.4-23.9: Biscuit! no cap, window, twice - volleys
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    rc = red(sc, (-.2, 0, 3.0), 10, dict(al=(60, 12), ar=(-35, 18), head=(10, 4), y=.02 * math.sin(t * 9), ll=6, lr=-6),
+    rc = red(sc, (-.3, 0, 3.0), 10, dict(al=(60, 12), ar=(-35, 18), head=(10, 4), y=.02 * math.sin(t * 9), ll=6, lr=-6),
              F('R', t, eyes='wide', mouth='o', brows='up'))
     hold_puppy(sc, rc, t, wag=1.1, cry=.1, tag=1)
-    # bully panics, then deflated on "Twice"
     def_by = pulse(lt, d - .8, .6)
-    bc = bully(sc, (-2.4, 0, 3.3), yaw_to((-2.4, 0, 3.3), (-.2, 0, 3.0)),
+    bc = bully(sc, (-2.4, 0, 3.4), yaw_to((-2.4, 0, 3.4), (-.3, 0, 3.0)),
                dict(al=(60 + 30 * math.sin(t * 16), 18), ar=(-25, 30),
                     head=(16 * math.sin(t * 13) - 8 * def_by, -6 - 12 * def_by),
                     y=.04 * math.sin(t * 9) - .1 * def_by, ll=10 - 6 * def_by, lr=-10 + 6 * def_by),
                F('B', t, **(dict(eyes='wide', mouth='open', brows='up') if def_by < .5 else dict(eyes='sad', mouth='o', brows='sad'))))
     if lt > .5: crowd_laugh(sc, t, 21)
-    sh = shake(t, .1 * (1 - def_by))
-    cam = Cam2(V(-1.4, 3.3, lerp(6.0, 5.2, ease_out(clamp(lt / d)))) + sh, V(-1.8, 2.8, 2.9), 42)
+    cam = Cam2(V(-1.6, 3.5, lerp(10.2, 9.4, ease_out(clamp(lt / d)))), V(-1.9, 2.9, 2.9), 50)
     return sc, cam, PP()
 
-def FS(lt, d, t):       # 26.4-31.2: girl runs in, BISCUIT, leap + nuzzle
+def FS(lt, d, t):       # 23.9-29.9: girl runs in, BISCUIT, leap + nuzzle
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    rc = red(sc, (-.2, 0, 3.0), 10, dict(al=(30, 14), ar=(-30, 18), head=(6, 4), y=.02 * math.sin(t * 8), ll=6, lr=-6),
+    rc = red(sc, (-.3, 0, 3.0), 10, dict(al=(30, 14), ar=(-30, 18), head=(6, 4), y=.02 * math.sin(t * 8), ll=6, lr=-6),
              F('R', t, eyes='happy', mouth='smile', brows='up'))
     hold_puppy(sc, rc, t, wag=1.0, cry=0, tag=1)
-    # girl runs in from the side
     run_in = ease_out(clamp(lt / .8))
-    gx = lerp(6.5, 1.8, run_in); gz = lerp(2.0, 3.0, run_in)
+    gx = lerp(5.8, 1.8, run_in); gz = lerp(2.0, 3.0, run_in)
     _r = run(t * 1.0, 3.4, 50); _r['al'] = (55, 14); _r['ar'] = (-30, 16)
-    gc = girl(sc, (gx, 0, gz), yaw_to((gx, 0, gz), (-.2, 0, 3.0)), _r,
+    gc = girl(sc, (gx, 0, gz), yaw_to((gx, 0, gz), (-.3, 0, 3.0)), _r,
               F('G', t, eyes='happy', mouth='open', brows='up'))
-    # puppy leaps to the girl, then bolts back to Red
+    ghead = xf(gc['head'], [(0, 0, 0)])[0]
+    pstart = (rc['hand_r'][0], rc['hand_r'][1], rc['hand_r'][2] + .55)
     leap_k = clamp((lt - .3) / .5)
     if leap_k < .5:
-        u = leap_k * 2; px = lerp(rc['hand_r'][0], gx, u); py = rc['hand_r'][1] + math.sin(u * math.pi) * 2.2; pz = lerp(rc['hand_r'][2], gz, u)
-        puppy(sc, (px, py, pz), yaw_to((px, py, pz), (gx, py, gz)), t, wag=1.6, leap=0, tag=1)
+        u = leap_k * 2
+        px = lerp(pstart[0], ghead[0], u); py = pstart[1] + math.sin(u * math.pi) * 2.0; pz = lerp(pstart[2], ghead[2], u)
+        puppy(sc, (px, py, pz), yaw_to((px, py, pz), (ghead[0], py, ghead[2])), t, wag=1.6, leap=0, tag=1)
     else:
-        u = (leap_k - .5) * 2; px = lerp(gx, rc['hand_r'][0], u); py = gc['head'][1] * .6 + math.sin(u * math.pi) * 1.4; pz = lerp(gz, rc['hand_r'][2], u)
-        hold_puppy(sc, rc, t, wag=1.8, nuzzle=1.0, tag=1)
-    cam = Cam2(V(.4, 3.4, lerp(7.4, 6.4, ease_out(clamp(lt / d)))), V(.6, 2.8, 3.0), 44)
-    return sc, cam, PP(tint=(1.06, 1.0, .98), bloom=.5)
+        u = (leap_k - .5) * 2
+        px = lerp(ghead[0], pstart[0], u); py = ghead[1] + math.sin(u * math.pi) * 1.2; pz = lerp(ghead[2], pstart[2], u)
+        puppy(sc, (px, py, pz), yaw_to((px, py, pz), (pstart[0], py, pstart[2] + 1)), t, wag=1.8, nuzzle=1.0, tag=1)
+    cam = Cam2(V(1.5, 4.2, lerp(12.6, 11.8, ease_out(clamp(lt / d)))), V(2.0, 3.0, 2.9), 52)
+    return sc, cam, PP(tint=(1.05, 1.0, .98), bloom=.42)
 
-def G(lt, d, t):        # 31.2-35.4: hug, thank you, the emotional beat
+def G(lt, d, t):        # 29.9-33.5: hug, thank you, the emotional beat
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    rc = red(sc, (-.2, 0, 3.0), 10, dict(al=(25, 14), ar=(-25, 16), head=(4, 2), y=.02 * math.sin(t * 7), ll=6, lr=-6),
+    rc = red(sc, (-.3, 0, 3.0), 10, dict(al=(25, 14), ar=(-25, 16), head=(4, 2), y=.02 * math.sin(t * 7), ll=6, lr=-6),
              F('R', t, eyes='happy', mouth='smile', brows='up'))
     hold_puppy(sc, rc, t, wag=1.2, nuzzle=1.0, tag=.6)
     _g = dict(idle(t)); _g['al'] = (78, 12); _g['ar'] = (-20, 16)
     gc = girl(sc, (1.4, 0, 2.9), yaw_to((1.4, 0, 2.9), (rc['hand_r'][0], rc['hand_r'][1], rc['hand_r'][2])), _g,
               F('G', t, eyes='happy', mouth='smile', brows='up'))
-    cam = Cam2(V(.2, 3.3, lerp(6.8, 6.0, ease_out(clamp(lt / d)))), V(.4, 2.9, 2.9), 44)
-    return sc, cam, PP(tint=(1.08, 1.0, .96), bloom=.5)
+    cam = Cam2(V(.3, 3.6, lerp(10.8, 10.0, ease_out(clamp(lt / d)))), V(.4, 2.9, 2.9), 50)
+    return sc, cam, PP(tint=(1.06, 1.0, .96), bloom=.42)
 
-def HS(lt, d, t):       # 35.4-42: leash? No. walk him home - walk off, loop
+def HS(lt, d, t):       # 33.5-42: leash? No. walk him home - real walk-off, camera tracks
     set_t(t)
     sc = day_scene(); town7(sc, t); sun(sc, t)
-    # bully deflated at the side
+    # bully left behind, deflated
     bc = bully(sc, (-2.6, 0, 3.6), 170, dict(al=(20, 20), ar=(-15, 30), head=(-10, -8), y=.02 * math.sin(t * 7), ll=6, lr=-6),
                F('B', t, eyes='sad', mouth='o', brows='sad'))
-    # Red + girl walk off with the puppy (loop: matches the opening composition)
+    # Red + girl + puppy walk away along the street; camera tracks them
+    prog = ease_out(clamp(lt / d))
+    z0 = 3.0 - prog * 7.0
     wk = walk(t, 2.0, 30)
-    rc = red(sc, (-.4, 0, 3.0), 10, wk, F('R', t, eyes='happy', mouth='grin', brows='up'))
+    rc = red(sc, (-.4, 0, z0), 10, wk, F('R', t, eyes='happy', mouth='grin', brows='up'))
     hold_puppy(sc, rc, t, wag=1.4, tag=.5)
-    gc = girl(sc, (1.2, 0, 3.4), yaw_to((1.2, 0, 3.4), (-.4, 0, 3.0)), wk,
+    gc = girl(sc, (1.2, 0, z0 + .4), yaw_to((1.2, 0, z0 + .4), (-.4, 0, z0)), wk,
               F('G', t, eyes='happy', mouth='smile', brows='up'))
-    leash(sc, (gc['hand_r'][0], gc['hand_r'][1] - .4, gc['hand_r'][2]), 0, t)
+    pup_p = (rc['hand_r'][0] - .35, rc['hand_r'][1] - .4, rc['hand_r'][2] + .5)
+    leash(sc, (gc['hand_r'][0], gc['hand_r'][1] - .3, gc['hand_r'][2]), (pup_p[0], pup_p[1] + .25, pup_p[2]), t)
     crowd_laugh(sc, t, 31)
-    k = ease_out(clamp(lt / d))
-    cam = Cam2(V(-.2, 3.6, lerp(8.2, 9.4, k)), V(-.2, 2.8, 2.6), 46)
-    return sc, cam, PP(tint=(1.08, 1.0, .96), bloom=.5)
+    cam = Cam2(V(-.2, 4.3, lerp(12.4, 15.4, prog)), V(-.2, 2.9, lerp(3.0, -4.0, prog)), 52)
+    return sc, cam, PP(tint=(1.06, 1.0, .96), bloom=.42)
 
 SHOTS = [(0, A0), (cut(2), A1a), (cut(4), A1b), (cut(5), C), (cut(8), D), (cut(9), E), (cut(14), FS), (cut(16), G), (cut(18), HS), (END, None)]
 
