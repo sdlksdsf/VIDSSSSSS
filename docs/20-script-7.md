@@ -1,86 +1,104 @@
-# Short #7 — Script: "He Said I Stole His Dog… 💀"
+# Short #7 — Script (v2, human-dialogue rewrite): "He Said I Stole His Dog… 💀"
 
-**Status: DRAFT for approval. Not yet voiced or animated.**
-Research basis: `docs/19-analysis-round7.md` (wallet-short skeleton, 2026 algorithm rules,
-story-craft rules, production fixes). Target length **40–45 s**, ~140 words.
+**Status: DRAFT v2 for approval. Improved per user direction — researched how real humans talk,
+dialogue density, and modern slang/humor (rules in "Human-dialogue rules applied" below).**
+Research basis: `docs/19-analysis-round7.md` + dialogue/slang research (see end of this doc).
+Target length **40–45 s**, **~90 spoken words** (125–150 wpm natural + pauses).
 
-## Why this concept
+## Concept (unchanged, one sentence a child can repeat)
 
-- **Copies the wallet short's proven skeleton exactly**: frame-1 conflict + false accusation in the
-  first 3–4 seconds, a confident liar, a comeback every 6–8 s, a visible clue paid off, the villain
-  convicting himself, a short hard-cut ending — but fixes the wallet's two analytics weaknesses
-  (instant conflict, no lead-in words; tight ending, no dead air).
-- **One sentence a child can repeat**: "A kid found a lost dog — then a boy screamed it was stolen."
-  Clear stakes (Red could be blamed for a crime; the dog is scared and lost), clear question
-  (*is the dog really his?*), answered only at the end.
-- **Emotional core with impact**: the dog chooses Red; the real owner thanks him. Real movie-level
-  beat — the hero is rewarded by the dog, not by a crowd.
-- **Instantly visual, bright Roblox town**: a crying puppy, a grabbing kid, a wriggling dog, a collar
-  tag glinting, the dog leaping to its owner — every gag is a picture, perfect for muted watching.
-- **Loop**: opening = Red holding the puppy; ending = the puppy nuzzling Red as Red walks off.
-  Final frame echoes the first frame.
+*Red picks up a lost puppy — a bigger kid screams it's stolen — Red asks one question — the
+answer ruins him.* Stakes clear (Red blamed for a crime; the puppy scared and lost); question
+planted at 8 s (*is the dog really his?*), answered only at the end. Emotional core: the dog
+chooses Red. Loop: opening = Red holding the puppy; ending = puppy nuzzling Red, final frame
+echoes the opening.
 
-## Final script (~140 words, ≈42 s)
+## Final script v2 (~90 words, ≈42–45 s)
 
 | # | Time | Who | Line |
 |---|---|---|---|
-| 1 | 0.0 | Red | I was picking up a lost puppy when a bigger kid grabbed my arm and screamed, |
-| 2 | 2.4 | BULLY | THIEF! He stole my dog! |
-| 3 | 5.0 | Red | Sir, it was sitting on the sidewalk, crying! |
-| 4 | 8.0 | Red | If it's really yours — what's his name? |
-| 5 | 10.5 | BULLY | Baron. …No, wait. Buster. …No. Rocky! |
-| 6 | 14.0 | Red | That's when I noticed the tag on his collar. It said "Biscuit." |
-| 7 | 18.5 | BULLY | Biscuit! That's what I was GOING to say! |
-| 8 | 21.5 | Red | Then how do you explain the fact that he's been sitting with me for ten minutes, not shaking? |
-| 9 | 26.0 | BULLY | I feed him every day! …I mean, I threw him bread once! …He followed me home! |
-| 10 | 31.0 | GIRL | BISCUIT! |
-| 11 | 32.0 | GIRL | (dog leaps to her, then bolts back to Red) Thank you! He was lost for two days! |
-| 12 | 35.5 | Red | He wasn't lost. He was waiting for someone nice. |
-| 13 | 39.0 | BULLY | Can I at least hold the leash? |
-| 14 | 40.8 | GIRL | No. |
+| 1 | 0.0 | Red | I picked up a lost puppy — and a kid grabbed my arm: |
+| 2 | 2.2 | BULLY | THIEF! He stole my dog, bro! |
+| 3 | 4.4 | Red | It was sitting on the sidewalk, crying. |
+| 4 | 6.2 | BULLY | I've been looking for him all day! |
+| 5 | 8.4 | Red | If it's really yours… what's his name? |
+| 6 | 10.4 | BULLY | Baron. |
+| 7 | 11.6 | BULLY | …No, wait. Buster. |
+| 8 | 13.0 | BULLY | …Rocky! |
+| 9 | 14.6 | Red | That's when I saw the tag. "Biscuit." |
+| 10 | 17.4 | BULLY | Biscuit! No cap, that's what I was gonna say! |
+| 11 | 20.2 | BULLY | I feed him every day— |
+| 12 | 21.6 | Red | —From your window? |
+| 13 | 23.2 | BULLY | He followed me home! …Twice. |
+| 14 | 26.4 | GIRL | BISCUIT! |
+| 15 | 27.6 | GIRL | (dog leaps to her, then bolts back to Red) Thank you — he's been lost for two days! |
+| 16 | 31.2 | Red | He wasn't lost. He was waiting for someone nice. |
+| 17 | 35.4 | BULLY | Can I at least hold the leash? |
+| 18 | 37.4 | GIRL | No. |
 
 Hard cut. No outro, no CTA, no subscribe ask, no "watch till the end".
 
-## Structure map (rules applied)
+### Timing notes
+- Hook zone (0–6 s): fast, tight, no lead-in — conflict + scream in frame 1.
+- Body (6–23 s): steady volleys, short lines.
+- Reveal (23–35 s): slower; pause before "…Twice" and before "He wasn't lost."
+- Ending (35–40 s): quick exchange, hard cut on "No."
 
-- **Act 1 — Hook (0–5 s)**: conflict in the very first line; the accusation scream at 2.4 s. No
-  lead-in words. (Fixes the wallet's slow-open analytics finding.)
-- **Act 2 — Buildup (5–31 s)**: the name test plants the question at 8 s ("what's his name?");
-  wrong guesses + crowd laughing = comeback beat at ~10–14 s; visible clue paid off at 14 s
-  ("That's when I noticed…"); villain's collapsing lies at 26 s = midpoint twist + self-conviction.
-- **Act 3 — Resolution (31–43 s)**: real owner arrives, emotional beat (dog chooses Red, "He was
-  waiting for someone nice"), then the short hard-cut exchange ending on "No." — mirrors the wallet's
-  proven "Can I get one fry?" / "No." ending, no dead air before the punchline.
-- **Loop**: line 12's "someone nice" echoes the dog's choice; final frame = Red holding the puppy,
-  matching the opening frame. Replay bait.
-- **Breadcrumb**: "If it's really yours — what's his name?" keeps viewers through the middle.
-- **Length**: ~43 s (inside the 22–45 s algorithm sweet spot).
+## Human-dialogue rules applied (from the research)
+
+1. **One breath per line.** Every line is speakable in a single breath; no sentence over ~9 words.
+2. **Volley rhythm** — each line sets up or sends back the previous; back-and-forth, no speeches.
+3. **Overlap used sparingly, once, where it lands hardest**: the bully's "I feed him every day—"
+   is cut off by Red's "—From your window?" (subtext: the bully only watches the dog through a
+   window). One clean interruption beats many.
+4. **Rule of three with escalation.** Three wrong names (Baron → Buster → Rocky), each guess a
+   shorter, more desperate cut; three collapsing lies ("all day" → "feed him" → "followed me home…
+   twice"), each worse than the last — the "…Twice" is the self-conviction.
+5. **Subtext over explanation.** "—From your window?" says more than a narration line would; the
+   audience knows more than the bully (dramatic irony) — that gap is the laugh.
+6. **Contractions and spoken phrasing only** — "I've", "gonna", no formal address ("Sir" removed).
+7. **Slang sparingly and only stable 2026 terms** — "bro" and "no cap" (2 terms total). Over-slanging
+   is what makes dialogue feel cringe; every line must still be understood by a child.
+8. **Pacing zones** — hook fast/tight, body steady, reveal slower with a pause before the payoff,
+   ending quick.
+9. **Character voice distinct** — bully: loud, confident, lies that collapse; Red: calm, one-liner
+   precision; girl: warm, short. Cover the names and you can still tell who's speaking.
+
+## Structure map (algorithm rules still applied)
+
+- **Act 1 Hook (0–6 s):** conflict in the first line; the scream at 2.2 s. No lead-in words.
+- **Act 2 Buildup (6–23 s):** name question at 8.4 s; wrong guesses + crowd laughing; visible clue
+  paid off at 14.6 s; midpoint twist = the collapsing lies.
+- **Act 3 Resolution (23–40 s):** owner arrives, emotional beat (dog chooses Red, "He was waiting
+  for someone nice"), hard-cut exchange ending on "No." — the proven wallet-style ending.
+- **Loop:** final frame echoes the opening (Red holding the puppy) for replays.
 
 ## Shot plan (9 shots, 1080×1920, pattern break every 2–4 s)
 
-1. **0–2.4** — Bright street, Red bends to pick up a crying puppy; bully's hand grabs Red's arm,
-   close-up, bully screams (frame 1 = conflict). SFX: puppy whine, grab.
-2. **2.4–5** — Wide: bully shaking Red's arm, crowd of kids turning/pointing, dog wriggling.
-3. **5–8** — Red's pleading close-up; camera push-in. SFX: city hum.
-4. **8–14** — "What's his name?" cutaway; bully's three wrong guesses with comic timing, each guess
-   a quick cut + crowd laugh; dog's head tilts. SFX: wobble/boing on each guess.
-5. **14–18.5** — Close-up: collar tag glints, "Biscuit" zooms in. SFX: sparkle.
-6. **18.5–21.5** — Bully's panicked "Biscuit! That's what I was GOING to say!"; crowd erupting.
-7. **21.5–26** — Red's comeback; bully's collapsing lies, each lie a faster, more desperate cut;
-   dog settling calmly against Red. SFX: thud on each lie.
-8. **26–35.5** — Little girl runs in, calls BISCUIT; dog leaps to her, then bolts back to Red and
-   nuzzles him; girl hugs the dog, thanks Red. Emotional beat, warm light. SFX: bell, wobble.
-9. **35.5–43** — Red's line "He was waiting for someone nice."; bully's "Can I at least hold the
-   leash?"; girl's "No."; hard cut to black on the word. Final frame = shot 1 composition (Red holding
-   the puppy) for the loop.
+1. **0–2.2** — Bright street; Red bends to the crying puppy; bully's hand grabs Red's arm,
+   close-up scream. SFX: whine, grab.
+2. **2.2–4.4** — Wide: bully shaking Red's arm; crowd of kids turning/pointing; puppy wriggling.
+3. **4.4–8.4** — Red's close-up pleading; quick cut to bully's confident lie; camera push-in on
+   Red's "what's his name?".
+4. **8.4–14.6** — Three wrong-name guesses, each a faster cut + crowd laugh; puppy's head tilts.
+   SFX: wobble/boing per guess.
+5. **14.6–17.4** — Close-up: collar tag glints, "Biscuit" zooms in. SFX: sparkle. Reveal pause.
+6. **17.4–23.2** — Bully's panicked "No cap…"; the cut-off lie "—From your window?"; the
+   "…Twice" beat; crowd erupting.
+7. **23.2–27.6** — Girl runs in, calls BISCUIT; dog leaps to her, then bolts back to Red and
+   nuzzles him. Warm light. SFX: bell, wobble.
+8. **27.6–35.4** — Girl hugs the dog, thanks Red; Red's "He was waiting for someone nice."
+   Emotional beat.
+9. **35.4–40** — "Can I at least hold the leash?" / "No." Hard cut to the opening composition
+   (Red holding the puppy) for the loop.
 
 ## Voices (per user instruction: reuse the old proven voices; short-6 voices not used)
 
 - **Red** — `voice-02` (proven narrator, recurring channel hero).
 - **BULLY** — `voice-04` (the confident liar; proven as Kevin — same archetype).
-- **GIRL** — ONE new audition: young girl voice (`use_case: characters`), since none of the old
-  voices fit a child. If the audition fails, fall back to a pitched `voice-05`.
-- (Crowd laughing = SFX bed, no lines; no fourth voice needed, keeps it fast.)
+- **GIRL** — ONE new audition: young girl voice (`use_case: characters`); fallback = pitched
+  `voice-05` if the audition fails.
+- Crowd laughing = SFX bed.
 
 ## Production notes
 
@@ -90,3 +108,18 @@ Hard cut. No outro, no CTA, no subscribe ask, no "watch till the end".
   clouds), camera pattern breaks, SFX on every gag, new music bed.
 - Captions: clean stroked style (shorts #1–#3), speaker colour-coding, word-by-word highlight,
   no overlays.
+
+## Dialogue/slang research sources (this rewrite)
+
+- Roblox episode scripting tips — natural dialogue, contractions, slang "if it fits, don't overdo it",
+  snappy lines, let actions carry weight. https://robloxepisodescript.pages.dev/
+- Captions.ai — script word counts: 15 s ≈ 35–50 words, 60 s ≈ 130–150 words; write how you talk;
+  read every line aloud. https://captions.ai/blog/how-to-write-short-form-video-scripts
+- AIVoicepedia — breath lines, micro/reveal pauses, pacing zones (hook fast, reveal slow),
+  human rhythm = uneven pauses. https://aivoicepedia.medium.com/how-to-make-ai-voiceovers-sound-natural-for-shorts-pacing-pauses-emphasis-cb9fc86aaa56
+- Gabb — Gen Z/Gen Alpha slang 2026 ("no cap"-class terms, how quickly slang moves). https://gabb.com/blog/teen-slang/
+- Boredom Wizard — 150 verified 2026 slang terms; "no cap", "bet", "ate" usage examples. https://boredomwizard.com/gen-z-slang/
+- Fiveable — comedic dialogue: rule of three, interruptions/overlap, subtext, timing. https://fiveable.me/tv-writing/unit-4/comedic-dialogue-techniques/study-guide/bjUFpPyHiOcy2KsY
+- ScreenWeaver — banter rhythm: short lines, overlap sparingly, set-up/send-back volleys. https://www.screenweaver.ai/blog/dialogue-rhythm-banter-pops
+- Studiovity — overlapping dialogue: double dash for interruptions, keep overlap lines short. https://blog.studiovity.com/how-to-write-overlapping-dialogue-in-a-screenplay/
+- The AI Film School — character voice, surprise that's earned, keeping it conversational. https://theaifilmschool.ai/writing-effective-comedy-dialogue-balancing-wit-and-authenticity/
